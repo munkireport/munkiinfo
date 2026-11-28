@@ -286,9 +286,6 @@ def main():
 
     # Write munkiinfo report to cache
     cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
-    # Create cache directory if it doesn't exist
-    if not os.path.exists(cachedir):
-        os.makedirs(cachedir)
     output_plist = os.path.join(cachedir, 'munkiinfo.plist')
 
     # Atomic write so a failed dump cannot leave a truncated plist
