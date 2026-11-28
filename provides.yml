@@ -1,3 +1,4 @@
+icon: fa-gears
 listings:
     munkiinfo:
         view: munkiinfo_listing
@@ -11,6 +12,8 @@ widgets:
         view: munkiinfo_munkiprotocol_widget
     munkiinfo_softwarerepourl:
         view: munkiinfo_softwarerepourl_widget
+    munkiinfo_packageurl:
+        view: munkiinfo_packageurl_widget
     munkiinfo_clientidentifier:
         view: munkiinfo_clientidentifier_widget
     munkiinfo_logfile:

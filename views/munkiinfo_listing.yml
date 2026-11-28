@@ -1,0 +1,13 @@
+i18n_title: munkiinfo.listing
+js_link: module/munkiinfo/js/munkiinfo
+table:
+  - column: machine.computer_name
+    i18n_header: listing.computername
+    formatter: clientDetail
+    tab_link: munki
+  - column: reportdata.serial_number
+    i18n_header: serial
+  - {i18n_header: username, column: reportdata.long_username}
+  - {i18n_header: munkiinfo.key, column: munkiinfo.munkiinfo_key, filter: munkiinfoProtocolFilter}
+  - {i18n_header: munkiinfo.value, column: munkiinfo.munkiinfo_value}
+  - {i18n_header: last_seen, column: reportdata.timestamp, sort: desc, formatter: formatMunkiinfoTimestamp}

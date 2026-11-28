@@ -2,6 +2,7 @@ type: scrollbox
 widget_id: munkiinfo-logfile-widget
 api_url: /module/munkiinfo/get_scroll_widget/LogFile
 i18n_title: munkiinfo.logfile
+i18n_tooltip: munkiinfo.tooltips.logfile
 icon: fa-tree
 listing_link: /show/listing/munkiinfo/munkiinfo
 search_key: LogFile

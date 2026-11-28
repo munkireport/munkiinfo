@@ -20,5 +20,13 @@
     "clientidentifier": "Munki ClientIdentifier",
     "logfile": "Munki LogFile",
     "managedinstalldir": "Munki ManagedInstallDir",
-    "softwarerepourl": "Munki SoftwareRepoURL"
+    "softwarerepourl": "Munki SoftwareRepoURL",
+    "packageurl": "Package URL",
+    "tooltips": {
+        "clientidentifier": "ClientIdentifier values and how many clients report each.",
+        "logfile": "LogFile paths and how many clients report each.",
+        "managedinstalldir": "ManagedInstallDir paths and how many clients report each.",
+        "softwarerepourl": "SoftwareRepoURL values and how many clients report each.",
+        "packageurl": "PackageURL values and how many clients report each."
+    }
 }
