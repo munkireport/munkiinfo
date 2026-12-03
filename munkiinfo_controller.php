@@ -55,13 +55,12 @@ class munkiinfo_controller extends Module_controller
     {
 
         $sql = "SELECT  COUNT(1) as total,
-                        COUNT(CASE WHEN `munkiinfo_value` = 'http' THEN 1 END) AS http,
-                        COUNT(CASE WHEN `munkiinfo_value` = 'https' THEN 1 END) AS https,
-                        COUNT(CASE WHEN `munkiinfo_value` = 'localrepo' THEN 1 END) AS localrepo
+                        COUNT(CASE WHEN `munkiinfo_key` = 'munkiprotocol' AND `munkiinfo_value` = 'http' THEN 1 END) AS http,
+                        COUNT(CASE WHEN `munkiinfo_key` = 'munkiprotocol' AND `munkiinfo_value` = 'https' THEN 1 END) AS https,
+                        COUNT(CASE WHEN `munkiinfo_key` = 'munkiprotocol' AND `munkiinfo_value` = 'localrepo' THEN 1 END) AS localrepo
                         FROM munkiinfo
                         LEFT JOIN reportdata USING (serial_number)
-                        ".get_machine_group_filter()."
-                        AND `munkiinfo_key` = 'munkiprotocol'";
+                        ".get_machine_group_filter();
 
         $queryobj = new Munkiinfo_model;
         jsonView($queryobj->query($sql)[0]);
