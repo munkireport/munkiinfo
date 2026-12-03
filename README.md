@@ -10,32 +10,51 @@ _NOTE:_ the names line up with [Munki Preferences](https://github.com/munki/munk
 Munki Preference Keys
 ------
 
+Supported [Munki Preferences](https://github.com/munki/munki/wiki/Preferences) (through Munki 7.4):
+
+* AggressiveUpdateNotificationDays
+* AllowLowDataOverride
+* AppleSoftwareUpdatesIncludeMajorOSUpdates
 * AppleSoftwareUpdatesOnly
 * CatalogURL
+* ClientCertificateAcceptableCAs
 * ClientCertificatePath
 * ClientIdentifier
 * ClientKeyPath
 * ClientResourceURL
 * ClientResourcesFilename
+* CustomSidebarItems
 * DaysBetweenNotifications
+* DownloadRetries
+* DownloadRetrySleepSeconds
+* EmulateProfileSupport
 * FollowHTTPRedirects
 * HelpURL
 * IconURL
 * IgnoreMiddleware
+* IgnoreSystemProxies
 * InstallAppleSoftwareUpdates
 * InstallRequiresLogout
 * LocalOnlyManifest
 * LogFile
 * LogToSyslog
 * LoggingLevel
+* MSCAllowNotificationWindow
+* MSCAllowedNotificationWindowEnd
+* MSCAllowedNotificationWindowStart
+* MSCOfferToForceQuitBlockingApps
+* MSCOfferToQuitBlockingApps
+* MSCOfferToUpdateOthers
 * MSUDebugLogEnabled
 * MSULogEnabled
 * ManagedInstallDir
 * ManifestURL
-* OldestUpdateDays
+* MaxSizeOverLowDataConnection
 * PackageURL
 * PackageVerificationMode
-* PendingUpdateCount
+* PerformAuthRestarts
+* RecoveryKeyFile
+* ShowOptionalInstallsForHigherOSVersions
 * ShowRemovalDetail
 * SoftwareRepoCACertificate
 * SoftwareRepoCAPath
@@ -48,16 +67,21 @@ Munki Preference Keys
 * UnattendedAppleUpdates
 * UseClientCertificate
 * UseClientCertificateCNAsClientIdentifier
+* UseNotificationCenterDays
+
+`AdditionalHttpHeaders` is intentionally not collected (may contain auth secrets).
+`OldestUpdateDays` and `PendingUpdateCount` are omitted (runtime bookkeeping that would force re-upload every check-in).
+URL preferences are stored with userinfo and query/fragment stripped (client and server). Existing rows are cleaned by migration `2026_10_29_000002`.
 
 These are the only non-ManagedInstall preference values stored in this module
 
 * AppleCatalogURL - This is the catalog that `/usr/sbin/softwareupdate` will use to find updates
 * munkiprotocol - This is the url scheme for the `SoftwareRepoURL` key. This is used for widgets. 
-* middlewarename and middlewareversion - These are displayed only if middleware is installed. Version relies on a get_version() function in your middleware script.
+* Middleware - Displayed when middleware is installed (name, and version when available)
 
 
 Table Schema
 ------
 
 munkiinfo_key - VARCHAR(255) - Munki preference key name
-munkiinfo_value - VARCHAR(255) - Munki preference key value
+munkiinfo_value - TEXT - Munki preference key value

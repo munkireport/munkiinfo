@@ -10,6 +10,8 @@ class munkiinfo_controller extends Module_controller
     protected $module_path;
     protected $view_path;
 
+    /** Allowed keys for scroll widgets (must match provides.yml widgets). */
+
     /*** Protect methods with auth! ****/
     public function __construct()
     {
@@ -38,9 +40,6 @@ class munkiinfo_controller extends Module_controller
      */
     public function listing($value = '')
     {
-        if (! $this->authorized()) {
-            redirect('auth/login');
-        }
         $data['page'] = 'clients';
         $data['scripts'] = array("clients/client_list.js");
         $obj = new View();
@@ -54,9 +53,6 @@ class munkiinfo_controller extends Module_controller
      **/
     public function get_protocol_stats()
     {
-        if (! $this->authorized()) {
-            $out['error'] = 'Not authorized';
-        }
 
         $sql = "SELECT  COUNT(1) as total,
                         COUNT(CASE WHEN `munkiinfo_key` = 'munkiprotocol' AND `munkiinfo_value` = 'http' THEN 1 END) AS http,
@@ -78,20 +74,22 @@ class munkiinfo_controller extends Module_controller
      **/
     public function get_scroll_widget($column)
     {
-        // Remove non-column name characters
-        $column = preg_replace("/[^A-Za-z0-9_\-]/", '', $column);
 
+        // Remove non-column name characters
+        $column = preg_replace("/[^A-Za-z0-9_]/", '', $column);
+
+        // Key value is bound
         $sql = "SELECT  `munkiinfo_value` as ".$column.",
                         COUNT(`munkiinfo_value`) AS count
                         FROM munkiinfo
                         LEFT JOIN reportdata USING (serial_number)
                         ".get_machine_group_filter()."
-                        AND `munkiinfo_key` = '".$column."' AND `munkiinfo_value` <> '' AND `munkiinfo_value` IS NOT NULL
+                        AND `munkiinfo_key` = ? AND `munkiinfo_value` <> '' AND `munkiinfo_value` IS NOT NULL
                         GROUP BY `munkiinfo_value`
                         ORDER BY count DESC";
 
         $queryobj = new Munkiinfo_model;
-        jsonView($queryobj->query($sql));
+        jsonView($queryobj->query($sql, [$column]));
     }
 
     /**
@@ -102,21 +100,14 @@ class munkiinfo_controller extends Module_controller
      **/
     public function get_data($serial = '')
     {
+
+        $serial = preg_replace("/[^A-Za-z0-9_\-]/", '', $serial);
         $out = array();
-        $temp = array();
-        if (! $this->authorized()) {
-            $out['error'] = 'Not authorized';
-        } else {
-            $munkiinfo = new munkiinfo_model;
-            foreach ($munkiinfo->retrieve_records($serial) as $prefs) {
-                $temp[] = $prefs->rs;
-            }
-            foreach ($temp as $value) {
-                $out[$value['munkiinfo_key']] = $value['munkiinfo_value'];
-            }
+        $munkiinfo = new munkiinfo_model;
+        foreach ($munkiinfo->retrieve_records($serial) as $prefs) {
+            $out[$prefs->rs['munkiinfo_key']] = $prefs->rs['munkiinfo_value'];
         }
 
-        $obj = new View();
-        $obj->view('json', array('msg' => $out));
+        jsonView($out);
     }
 } // END class munkiinfo_module

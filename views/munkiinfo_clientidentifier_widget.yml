@@ -2,6 +2,7 @@ type: scrollbox
 widget_id: munkiinfo-clientidentifier-widget
 api_url: /module/munkiinfo/get_scroll_widget/ClientIdentifier
 i18n_title: munkiinfo.clientidentifier
+i18n_tooltip: munkiinfo.tooltips.clientidentifier
 icon: fa-person
 listing_link: /show/listing/munkiinfo/munkiinfo
 search_key: ClientIdentifier

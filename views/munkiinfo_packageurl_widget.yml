@@ -1,0 +1,10 @@
+type: scrollbox
+widget_id: munkiinfo-packageurl-widget
+api_url: /module/munkiinfo/get_scroll_widget/PackageURL
+i18n_title: munkiinfo.packageurl
+i18n_tooltip: munkiinfo.tooltips.packageurl
+icon: fa-file-archive-o
+listing_link: /show/listing/munkiinfo/munkiinfo
+search_key: PackageURL
+badge: count
+i18n_empty_result: no_data

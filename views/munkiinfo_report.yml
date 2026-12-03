@@ -1,7 +1,8 @@
 row1:
   munkiinfo_munkiprotocol:
   munkiinfo_softwarerepourl:
-  munkiinfo_clientidentifier:
+  munkiinfo_packageurl:
 row2:
+  munkiinfo_clientidentifier:
   munkiinfo_logfile:
   munkiinfo_managedinstalldir:
